@@ -1,0 +1,15 @@
+version: "3.9"
+services:
+  mongo:
+    image: mongo:6.0
+    container_name: event-system-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - event-system-mongo-data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: eventdb
+
+volumes:
+  event-system-mongo-data:
